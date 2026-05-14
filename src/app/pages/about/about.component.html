@@ -1,0 +1,205 @@
+<section class="about-hero animate-on-scroll">
+  <div class="container">
+    <h1>About Manav Seva Sanstha</h1>
+    <p>A decade of excellence in transforming lives through skill development, women & youth empowerment, and sustainable community growth across India</p>
+  </div>
+</section>
+
+<section class="about-content">
+  <div class="container">
+    <div class="about-grid">
+      <div class="animate-slide-left">
+        <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+          <span class="section-tag">Who We Are</span>
+          <h2 class="section-title">Pioneering Change Since 2014</h2>
+        </div>
+        <p class="lead-text">
+          Manav Seva Sanstha is an ISO 9001:2015 certified non-governmental organization dedicated to empowering underprivileged communities through innovative skill development, education, healthcare, and women & youth empowerment initiatives.
+        </p>
+        <p>
+          As a pan-India training partner with NSDC and Skill India ministry, we have transformed over 15,000 lives through vocational training and provided 3,000+ job placements across various sectors including IT-ITES, Beauty & Wellness, Automotive, and Technical trades.
+        </p>
+        <div class="about-stats">
+          <div class="stat-box stagger-animation">
+            <span class="stat-number" data-target="10" data-suffix="+">0</span>
+            <span class="stat-label">Years of Service</span>
+          </div>
+          <div class="stat-box stagger-animation">
+            <span class="stat-number" data-target="15000" data-suffix="+">0</span>
+            <span class="stat-label">Lives Transformed</span>
+          </div>
+          <div class="stat-box stagger-animation">
+            <span class="stat-number" data-target="3000" data-suffix="+">0</span>
+            <span class="stat-label">Job Placements</span>
+          </div>
+          <div class="stat-box stagger-animation">
+            <span class="stat-number" data-target="12" data-suffix="+">0</span>
+            <span class="stat-label">Training Sectors</span>
+          </div>
+        </div>
+      </div>
+      <div class="animate-slide-right">
+        <img src="h4.jpeg" alt="Our Impact" style="width: 100%; border-radius: 15px; box-shadow: var(--shadow-lg);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compact-section" style="background: var(--sage-light);">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">Our Foundation</span>
+      <h2 class="section-title">Mission, Vision & Values</h2>
+    </div>
+
+    <div class="compact-grid desktop-only">
+      @for (tab of foundationTabs; track tab.id) {
+        <div class="compact-card animate-scale stagger-animation">
+          <div class="compact-icon">
+            <i [class]="tab.icon"></i>
+          </div>
+          <h3>{{ tab.title }}</h3>
+          <p>{{ tab.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="mobile-tabs mobile-only">
+      @for (tab of foundationTabs; track tab.id) {
+        <button
+          type="button"
+          class="mobile-tab"
+          [class.active]="activeTab === tab.id"
+          (click)="setActiveTab(tab.id)"
+        >
+          {{ tab.title.replace('Our ', '') }}
+        </button>
+      }
+    </div>
+
+    @for (tab of foundationTabs; track tab.id) {
+      <div
+        class="mobile-tab-content mobile-only"
+        [class.active]="activeTab === tab.id"
+        [style.display]="activeTab === tab.id ? 'block' : 'none'"
+      >
+        <h4><i [class]="tab.icon" style="margin-right: 0.5rem; color: var(--primary-color);"></i>{{ tab.title }}</h4>
+        <p>{{ tab.description }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="compact-section" style="background: linear-gradient(135deg, #ffc38a 0%, #d49f63 50%, #ffc38a 100%);">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">Our Journey</span>
+      <h2 class="section-title">Key Milestones</h2>
+    </div>
+    <div class="about-grid">
+      <div class="animate-slide-left desktop-only">
+        <div class="timeline-compact">
+          @for (milestone of milestones; track milestone.year) {
+            <div class="timeline-item-compact stagger-animation">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content-compact">
+                <span class="timeline-year">{{ milestone.year }}</span>
+                <h4>{{ milestone.title }}</h4>
+                <p>{{ milestone.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="timeline-mobile mobile-only">
+        @for (milestone of milestones; track milestone.year) {
+          <div class="timeline-item-mobile">
+            <div class="timeline-year-mobile">{{ milestone.year }}</div>
+            <div class="timeline-content-mobile">
+              <h5>{{ milestone.title }}</h5>
+              <p>{{ milestone.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="animate-slide-right">
+        <div class="compact-grid" style="grid-template-columns: 1fr;">
+          <div class="compact-card">
+            <div class="compact-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <h4>Multiple Municipal Corporations</h4>
+            <p>Our NGO operates across various municipal corporations with multiple branches</p>
+          </div>
+          <div class="compact-card">
+            <div class="compact-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h4>Skill India Ministry</h4>
+            <p>Aligned with the vision of Ministry of Skill Development & Entrepreneurship (MSDE), Govt. of India</p>
+          </div>
+          <div class="compact-card">
+            <div class="compact-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <h4>Pan India Existence</h4>
+            <p>Our NGO operates across multiple states and municipal corporations with a strong nationwide presence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compact-section" style="background: var(--light-color);">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">Our Expertise</span>
+      <h2 class="section-title">Training Sectors & Programs</h2>
+    </div>
+
+    <div class="compact-grid desktop-only">
+      @for (item of expertiseItems; track item.title) {
+        <div class="compact-card animate-scale stagger-animation">
+          <div class="compact-icon">
+            <i [class]="item.icon"></i>
+          </div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="mobile-accordion mobile-only">
+      @for (item of expertiseItems; track item.title; let i = $index) {
+        <div class="accordion-item">
+          <button type="button" class="accordion-header" (click)="toggleExpertiseAccordion(i)">
+            <div class="accordion-icon"><i [class]="item.icon"></i></div>
+            <div class="accordion-title">{{ item.title }}</div>
+            <div class="accordion-toggle">{{ openExpertiseIndex === i ? '-' : '+' }}</div>
+          </button>
+          <div class="accordion-content" [class.active]="openExpertiseIndex === i">
+            <div class="accordion-body">{{ item.description }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="donation-impact">
+  <div class="container">
+    <div class="impact-content animate-on-scroll">
+      <h2 class="impact-title">Join Our Mission</h2>
+      <p class="impact-description">
+        Partner with us to create sustainable change and empower communities across India through skill development, women & youth empowerment, and education initiatives.
+      </p>
+      <div class="cta-section">
+        <h3>Drive the FutureE</h3>
+        <a routerLink="/donate" class="btn-change">Support Our Cause</a>
+      </div>
+    </div>
+  </div>
+</section>

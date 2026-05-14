@@ -1,0 +1,123 @@
+<div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+
+<nav class="navbar" id="navbar" [class.scrolled]="isNavbarScrolled">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <img src="1.png" alt="Manav Seva Sanstha" class="logo-img">
+      <div class="logo-text">
+        <h2>MANAV SEVA SANSTHA</h2>
+        <p>AN ISO 9001:2015 CERTIFIED NGO</p>
+      </div>
+    </div>
+    <ul class="nav-menu" [class.active]="isMenuOpen">
+      <li>
+        <a
+          routerLink="/"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="active"
+          class="nav-link"
+          (click)="closeMenu()"
+        >
+          Home
+        </a>
+      </li>
+      <li>
+        <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
+          About Us
+        </a>
+      </li>
+      <li>
+        <a routerLink="/programs" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
+          Our Work
+        </a>
+      </li>
+      <li>
+        <a routerLink="/impact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
+          Impact
+        </a>
+      </li>
+      <li>
+        <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
+          Contact
+        </a>
+      </li>
+      <li>
+        <a routerLink="/donate" routerLinkActive="active" class="nav-link donate-btn" (click)="closeMenu()">
+          Donate Now
+        </a>
+      </li>
+    </ul>
+    <button
+      type="button"
+      class="hamburger"
+      [class.active]="isMenuOpen"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMenuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<router-outlet />
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo-section">
+        <img src="1.png" alt="Manav Seva Sanstha" class="footer-logo">
+        <h3>Manav Seva Sanstha</h3>
+        <p>Empowering Lives Through Skill Development</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Behind Ahmad Peer, First Rabodi, Dr. Ansari Road, Thane - 400601, Maharashtra</p>
+        <p><i class="fas fa-phone"></i> +91 9860657949, +91 9370944107</p>
+        <p><i class="fas fa-envelope"></i> manavsevasanstha&#64;gmail.com</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/programs">Our Work</a></li>
+          <li><a routerLink="/impact">Impact</a></li>
+          <li><a routerLink="/donate">Donate</a></li>
+          <li><a routerLink="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h4>Additional Information</h4>
+        <p><strong>Head Office:</strong> Universal Skill Development Center, Opp. Sagar Plaza Hotel, Naigaon Road, Bhiwandi, Dist. Thane - 421302, Maharashtra</p>
+        <p><strong>Website:</strong> www.manavsevasanstha.org</p>
+        <p>Manav Seva Sanstha is committed to transparency and accountability. All donations are tax-exempt under Section 80G of the Income Tax Act.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Manav Seva Sanstha. All rights reserved. | ISO 9001:2015 Certified NGO | Registered under Maharashtra Public Trust Act 1950</p>
+      <p>Privacy Policy | Terms of Use | NSDC Training Partner</p>
+    </div>
+  </div>
+</footer>
+
+<button
+  type="button"
+  class="back-to-top"
+  [class.visible]="showBackToTop"
+  (click)="scrollToTop()"
+  aria-label="Back to top"
+>
+  <i class="fas fa-arrow-up"></i>
+</button>

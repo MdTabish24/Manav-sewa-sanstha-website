@@ -1,0 +1,269 @@
+<section class="contact-hero">
+  <div class="container">
+    <h1>Reach Out to Our Team</h1>
+    <p>Connect with us for partnerships, training programs, volunteer opportunities, donations, and any inquiries. We're here to help create positive social impact together.</p>
+    <div class="contact-methods">
+      <div class="contact-method">
+        <i class="fas fa-phone"></i>
+        <span>Call Us</span>
+      </div>
+      <div class="contact-method">
+        <i class="fas fa-envelope"></i>
+        <span>Email Us</span>
+      </div>
+      <div class="contact-method">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Visit Us</span>
+      </div>
+      <div class="contact-method">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Schedule Meeting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-details">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Contact Information</span>
+      <h2 class="section-title">Multiple Ways to Connect</h2>
+      <p class="section-subtitle">Choose the most convenient way to reach out to us</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form-container">
+        <form class="contact-form" #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" novalidate>
+          <h3 style="text-align: center; margin-bottom: 2rem; color: #333;">Send Us a Message</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input id="name" name="name" type="text" [(ngModel)]="formModel.name" required #name="ngModel">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input id="email" name="email" type="email" [(ngModel)]="formModel.email" required #email="ngModel">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" [(ngModel)]="formModel.phone">
+            </div>
+            <div class="form-group">
+              <label for="organization">Organization/Company</label>
+              <input id="organization" name="organization" type="text" [(ngModel)]="formModel.organization">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-full-width">
+              <label for="inquiry-type">Type of Inquiry</label>
+              <select id="inquiry-type" name="inquiryType" [(ngModel)]="formModel.inquiryType">
+                <option value="">Select Inquiry Type</option>
+                <option value="csr-partnership">CSR Partnership</option>
+                <option value="training-programs">Training Programs</option>
+                <option value="volunteer-opportunities">Volunteer Opportunities</option>
+                <option value="donations">Donations & Support</option>
+                <option value="job-placement">Job Placement Services</option>
+                <option value="media-press">Media & Press</option>
+                <option value="general-inquiry">General Inquiry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-full-width">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" [(ngModel)]="formModel.subject" placeholder="Brief subject of your inquiry">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-full-width">
+              <label for="message">Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                [(ngModel)]="formModel.message"
+                placeholder="Please provide details about your inquiry, requirements, or questions..."
+                required
+                #message="ngModel"
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="contact-submit-btn" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+            } @else if (isSubmitted) {
+              <span><i class="fas fa-check"></i> Message Sent!</span>
+            } @else {
+              <span><i class="fas fa-paper-plane"></i> Send Message</span>
+            }
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h3>Phone Numbers</h3>
+          </div>
+          <div class="info-details">
+            <p><strong>Main Office:</strong> +91 9860657949</p>
+            <p><strong>Training Center:</strong> +91 9370944107</p>
+            <p><strong>CSR Partnership:</strong> +91 9860657949</p>
+            <p><strong>Hours:</strong> Mon-Sat, 9:00 AM - 6:00 PM</p>
+            <p><small>Sunday by appointment only</small></p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3>Email Addresses</h3>
+          </div>
+          <div class="info-details">
+            <p><strong>General Inquiries:</strong> manavsevasanstha&#64;gmail.com</p>
+            <p><strong>CSR Partnerships:</strong> csr&#64;manavsevasanstha.org</p>
+            <p><strong>Training Programs:</strong> training&#64;manavsevasanstha.org</p>
+            <p><strong>Volunteers:</strong> volunteer&#64;manavsevasanstha.org</p>
+            <p><strong>Donations:</strong> donate&#64;manavsevasanstha.org</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h3>Online Presence</h3>
+          </div>
+          <div class="info-details">
+            <p><strong>Website:</strong> www.manavsevasanstha.org</p>
+            <p><strong>LinkedIn:</strong> /company/manav-seva-sanstha</p>
+            <p><strong>Facebook:</strong> /manavsevasanstha</p>
+            <p><strong>YouTube:</strong> /manavsevasanstha</p>
+            <p><strong>Response Time:</strong> Within 24 hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="locations">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Locations</span>
+      <h2 class="section-title">Where to Find Us</h2>
+      <p class="section-subtitle">Multiple offices and training centers across India</p>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card">
+        <div class="location-header">
+          <span class="location-type">Head Office</span>
+          <h3>Thane Main Office</h3>
+          <p>Administrative Headquarters</p>
+        </div>
+        <div class="location-details">
+          <div class="location-info">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <p><strong>Address:</strong></p>
+              <p>Behind Ahmad Peer, First Rabodi<br>Dr. Ansari Road, Thane - 400601<br>Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-phone"></i>
+            <p>+91 9860657949</p>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-clock"></i>
+            <p>Mon-Sat: 9:00 AM - 6:00 PM</p>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-users"></i>
+            <p>CSR Partnerships, Administration, General Inquiries</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-card">
+        <div class="location-header">
+          <span class="location-type">Training Center</span>
+          <h3>Bhiwandi Center</h3>
+          <p>Universal Skill Development Center</p>
+        </div>
+        <div class="location-details">
+          <div class="location-info">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <p><strong>Address:</strong></p>
+              <p>Opposite Sagar Plaza Hotel<br>Naigaon Road, Bhiwandi<br>Thane - 421302, Maharashtra</p>
+            </div>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-phone"></i>
+            <p>+91 9370944107</p>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-graduation-cap"></i>
+            <p>IT, Beauty & Wellness, Technical Trades</p>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-users"></i>
+            <p>500+ Students Capacity</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-card">
+        <div class="location-header">
+          <span class="location-type">Regional Office</span>
+          <h3>Mumbai Office</h3>
+          <p>Corporate Liaison & Partnerships</p>
+        </div>
+        <div class="location-details">
+          <div class="location-info">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <p><strong>Address:</strong></p>
+              <p>Mumbai Metropolitan Region<br>(Exact address shared upon inquiry)</p>
+            </div>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-handshake"></i>
+            <p>Corporate Meetings, CSR Partnerships</p>
+          </div>
+          <div class="location-info">
+            <i class="fas fa-calendar-alt"></i>
+            <p>By Appointment Only</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Location Map</span>
+      <h2 class="section-title">Find Our Training Centers</h2>
+      <p class="section-subtitle">Interactive map showing our main locations</p>
+    </div>
+    <div class="map-container">
+      <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3765.6611922608936!2d73.06726017521092!3d19.29709458195352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDE3JzQ5LjUiTiA3M8KwMDQnMTEuNCJF!5e0!3m2!1sen!2sin!4v1755793600445!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
