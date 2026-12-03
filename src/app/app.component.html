@@ -1,113 +1,65 @@
-<div class="scroll-progress" [style.width.%]="scrollProgress"></div>
-
-<nav class="navbar" id="navbar" [class.scrolled]="isNavbarScrolled">
-  <div class="nav-container">
-    <div class="nav-logo">
-      <img src="1.png" alt="Manav Seva Sanstha" class="logo-img">
-      <div class="logo-text">
-        <h2>MANAV SEVA SANSTHA</h2>
-        <p>AN ISO 9001:2015 CERTIFIED NGO</p>
-      </div>
-    </div>
-    <ul class="nav-menu" [class.active]="isMenuOpen">
-      <li>
-        <a
-          routerLink="/"
-          [routerLinkActiveOptions]="{ exact: true }"
-          routerLinkActive="active"
-          class="nav-link"
-          (click)="closeMenu()"
-        >
-          Home
-        </a>
-      </li>
-      <li>
-        <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
-          About Us
-        </a>
-      </li>
-      <li>
-        <a routerLink="/programs" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
-          Our Work
-        </a>
-      </li>
-      <li>
-        <a routerLink="/impact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
-          Impact
-        </a>
-      </li>
-      <li>
-        <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">
-          Contact
-        </a>
-      </li>
-      <li>
-        <a routerLink="/donate" routerLinkActive="active" class="nav-link donate-btn" (click)="closeMenu()">
-          Donate Now
-        </a>
-      </li>
-    </ul>
-    <button
-      type="button"
-      class="hamburger"
-      [class.active]="isMenuOpen"
-      (click)="toggleMenu()"
-      aria-label="Toggle navigation menu"
-      [attr.aria-expanded]="isMenuOpen"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+<div class="site-top">
+  <div class="wrap">
+    <span class="tag">Donations are tax-exempt under Section 80G</span>
+    <span>
+      <a href="tel:+919860657949"><i class="fas fa-phone"></i> +91 98606 57949</a>
+      <a class="hide-sm" href="mailto:manavsevasanstha@gmail.com"><i class="fas fa-envelope"></i> manavsevasanstha&#64;gmail.com</a>
+    </span>
   </div>
-</nav>
+</div>
+
+<header class="site-header" [class.scrolled]="isNavbarScrolled">
+  <div class="wrap">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <img src="brand-logo.webp" alt="Manav Seva Sanstha logo">
+      <span><b>Manav Seva Sanstha</b><small>Thane, Maharashtra</small></span>
+    </a>
+    <button type="button" class="menu-toggle" (click)="toggleMenu()" aria-label="Menu" [attr.aria-expanded]="isMenuOpen">
+      <i class="fas" [class.fa-bars]="!isMenuOpen" [class.fa-xmark]="isMenuOpen"></i>
+    </button>
+    <ul class="main-nav" [class.open]="isMenuOpen">
+      <li><a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" (click)="closeMenu()">Home</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About us</a></li>
+      <li><a routerLink="/programs" routerLinkActive="active" (click)="closeMenu()">What we do</a></li>
+      <li><a routerLink="/impact" routerLinkActive="active" (click)="closeMenu()">Impact</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+      <li><a routerLink="/donate" class="btn-donate" (click)="closeMenu()">Donate</a></li>
+    </ul>
+  </div>
+</header>
 
 <router-outlet />
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-content">
-      <div class="footer-logo-section">
-        <img src="1.png" alt="Manav Seva Sanstha" class="footer-logo">
-        <h3>Manav Seva Sanstha</h3>
-        <p>Empowering Lives Through Skill Development</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="brand-logo.webp" alt="Manav Seva Sanstha logo">
+        <strong>Manav Seva Sanstha</strong>
+        <p>Skill training, education and livelihood support for people in Thane and Bhiwandi.</p>
+        <a routerLink="/donate" class="foot-cta">Donate</a>
       </div>
-
-      <div class="footer-contact">
-        <h4>Contact Us</h4>
-        <p><i class="fas fa-map-marker-alt"></i> Behind Ahmad Peer, First Rabodi, Dr. Ansari Road, Thane - 400601, Maharashtra</p>
-        <p><i class="fas fa-phone"></i> +91 9860657949, +91 9370944107</p>
-        <p><i class="fas fa-envelope"></i> manavsevasanstha&#64;gmail.com</p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <h4>Quick Links</h4>
+      <div>
+        <h4>Explore</h4>
         <ul>
-          <li><a routerLink="/about">About Us</a></li>
-          <li><a routerLink="/programs">Our Work</a></li>
+          <li><a routerLink="/about">About us</a></li>
+          <li><a routerLink="/programs">What we do</a></li>
           <li><a routerLink="/impact">Impact</a></li>
-          <li><a routerLink="/donate">Donate</a></li>
+          <li><a routerLink="/contact" [queryParams]="{ type: 'csr-partnership' }">Partner with us (CSR)</a></li>
           <li><a routerLink="/contact">Contact</a></li>
         </ul>
       </div>
-
-      <div class="footer-disclaimer">
-        <h4>Additional Information</h4>
-        <p><strong>Head Office:</strong> Universal Skill Development Center, Opp. Sagar Plaza Hotel, Naigaon Road, Bhiwandi, Dist. Thane - 421302, Maharashtra</p>
-        <p><strong>Website:</strong> www.manavsevasanstha.org</p>
-        <p>Manav Seva Sanstha is committed to transparency and accountability. All donations are tax-exempt under Section 80G of the Income Tax Act.</p>
+      <div>
+        <h4>Reach us</h4>
+        <p><i class="fas fa-location-dot"></i> Behind Ahmad Peer, First Rabodi, Dr. Ansari Road, Thane - 400601</p>
+        <p><i class="fas fa-building"></i> Head office: Universal Skill Development Center, Naigaon Road, Bhiwandi - 421302</p>
+        <p><i class="fas fa-phone"></i> +91 9860657949, +91 9370944107</p>
+        <p><i class="fas fa-envelope"></i> manavsevasanstha&#64;gmail.com</p>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>&copy; {{ currentYear }} Manav Seva Sanstha. All rights reserved. | ISO 9001:2015 Certified NGO | Registered under Maharashtra Public Trust Act 1950</p>
-      <p>Privacy Policy | Terms of Use | NSDC Training Partner</p>
+    <div class="foot-bottom">
+      <span>&copy; {{ currentYear }} Manav Seva Sanstha. Registered under the Maharashtra Public Trust Act, 1950. ISO 9001:2015 certified.</span>
+      <span>Donations eligible for 80G tax exemption.</span>
     </div>
   </div>
 </footer>

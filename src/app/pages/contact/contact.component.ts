@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 
 type ContactFormModel = {
@@ -19,6 +20,14 @@ type ContactFormModel = {
   styleUrl: './contact.component.css'
 })
 export class ContactComponent {
+  constructor(route: ActivatedRoute) {
+    const type = route.snapshot.queryParamMap.get('type');
+    if (type === 'csr-partnership' || type === 'training-programs') {
+      this.formModel.inquiryType = type;
+      this.formModel.subject = type === 'csr-partnership' ? 'CSR partnership enquiry' : 'Training programme enquiry';
+    }
+  }
+
   isSubmitting = false;
   isSubmitted = false;
 

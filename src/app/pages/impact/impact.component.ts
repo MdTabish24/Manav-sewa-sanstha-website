@@ -80,7 +80,7 @@ export class ImpactComponent {
     {
       video: 'kajalmishra_testimonial.mp4',
       icon: 'fas fa-cut',
-      name: 'Tasneem Momin',
+      name: 'Kajal Mishra',
       role: 'Beauty Entrepreneur',
       brief: '"Beautician & mehndi training - now runs successful beauty parlor in community"'
     }

@@ -1,41 +1,20 @@
-<section class="donate-hero">
-  <div class="container">
-    <h1>Transform Lives Through Your Support</h1>
-    <p>Your donation empowers underprivileged communities with job-ready skills, creating sustainable livelihoods and breaking the cycle of poverty.</p>
-    <div class="impact-preview">
-      <div class="impact-item">
-        <span class="impact-amount">₹5,000</span>
-        <span class="impact-text">Trains 1 Student</span>
-      </div>
-      <div class="impact-item">
-        <span class="impact-amount">₹25,000</span>
-        <span class="impact-text">Funds Full Program</span>
-      </div>
-      <div class="impact-item">
-        <span class="impact-amount">₹1,00,000</span>
-        <span class="impact-text">Establishes Training Center</span>
-      </div>
-    </div>
+<section class="pg-hero">
+  <div class="wrap">
+    <h1>Pay for someone's <span>skills.</span></h1>
+    <p class="pg-lead">Your donation goes to course fees, training material and certificates for students who could not otherwise afford them.</p>
   </div>
 </section>
 
-<section class="donation-options">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Support Our Mission</span>
-      <h2 class="section-title">Make Your Contribution</h2>
-      <p class="section-subtitle">Choose your donation amount and see the direct impact of your generosity</p>
-    </div>
-    <div class="donation-grid">
-      <div class="donation-form">
-        <form class="form-container" #donationForm="ngForm" (ngSubmit)="submitDonation(donationForm)" novalidate>
-          <h3 style="text-align: center; margin-bottom: 2rem; color: var(--text-dark);">Select Donation Amount</h3>
+<section class="sec">
+  <div class="wrap dn-grid">
+    <form class="dn-form" #donationForm="ngForm" (ngSubmit)="submitDonation(donationForm)" novalidate>
+          <h2>1. Choose an amount</h2>
 
-          <div class="amount-buttons">
+          <div class="dn-amounts">
             @for (amount of amountOptions; track amount) {
               <button
                 type="button"
-                class="amount-btn"
+                class="dn-amt"
                 [class.active]="selectedPresetAmount === amount"
                 (click)="selectAmount(amount)"
               >
@@ -44,7 +23,7 @@
             }
           </div>
 
-          <div class="custom-amount">
+          <div class="dn-custom">
             <input
               id="custom-amount"
               name="customAmount"
@@ -56,11 +35,11 @@
             >
           </div>
 
-          <div class="donation-frequency">
+          <div class="dn-freq">
             @for (frequency of ['one-time', 'monthly', 'annual']; track frequency) {
               <button
                 type="button"
-                class="frequency-btn"
+                class="dn-fq"
                 [class.active]="selectedFrequency === frequency"
                 (click)="selectFrequency(frequency)"
               >
@@ -69,42 +48,42 @@
             }
           </div>
 
-          <div class="donor-details">
-            <h4 style="margin-bottom: 1rem; color: var(--text-dark);">Your Details</h4>
-            <div class="form-row">
-              <div class="form-group">
+          <div class="dn-details">
+            <h2>2. Your details</h2>
+            <div class="fld-row">
+              <div class="fld">
                 <label for="donor-name">Full Name *</label>
                 <input id="donor-name" name="donorName" type="text" [(ngModel)]="formModel.donorName" required>
               </div>
-              <div class="form-group">
+              <div class="fld">
                 <label for="donor-email">Email Address *</label>
                 <input id="donor-email" name="donorEmail" type="email" [(ngModel)]="formModel.donorEmail" required>
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group">
+            <div class="fld-row">
+              <div class="fld">
                 <label for="donor-phone">Phone Number</label>
                 <input id="donor-phone" name="donorPhone" type="tel" [(ngModel)]="formModel.donorPhone">
               </div>
-              <div class="form-group">
+              <div class="fld">
                 <label for="donor-pan">PAN Number (for 80G certificate)</label>
                 <input id="donor-pan" name="donorPan" type="text" [(ngModel)]="formModel.donorPan" placeholder="Optional">
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group" style="grid-column: span 2;">
+            <div class="fld-row">
+              <div class="fld" style="grid-column: span 2;">
                 <label for="donor-address">Address (for 80G certificate)</label>
                 <textarea id="donor-address" name="donorAddress" rows="3" [(ngModel)]="formModel.donorAddress" placeholder="Optional - Required for tax exemption certificate"></textarea>
               </div>
             </div>
           </div>
 
-          <div class="tax-benefit">
-            <i class="fas fa-info-circle" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+          <div class="dn-tax">
+            <i class="fas fa-circle-info"></i>
             <strong>80G Tax Benefits:</strong> Your donation is eligible for tax deduction under Section 80G. You'll receive an official certificate within 30 days.
           </div>
 
-          <button type="submit" class="donate-btn" [disabled]="isProcessing">
+          <button type="submit" class="btn btn-coral dn-submit" [disabled]="isProcessing">
             @if (isProcessing) {
               <span><i class="fas fa-spinner fa-spin"></i> Processing...</span>
             } @else {
@@ -112,33 +91,18 @@
             }
           </button>
         </form>
+    <aside class="dn-side">
+      <div class="dn-card sun">
+        <h3>What your money does</h3>
+        <ul>
+          <li><b>₹5,000</b> trains 1 student</li>
+          <li><b>₹25,000</b> funds a full programme</li>
+          <li><b>₹1,00,000</b> helps set up a training centre</li>
+        </ul>
       </div>
-
-      <div class="donation-info">
-        <div class="info-card">
-          <div class="info-icon">
-            <i class="fas fa-shield-alt"></i>
-          </div>
-          <h3>Secure & Transparent</h3>
-          <p>Your donations are processed through secure payment gateways. We maintain complete transparency with regular impact reports.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-icon">
-            <i class="fas fa-certificate"></i>
-          </div>
-          <h3>Tax Benefits</h3>
-          <p>All donations are eligible for 80G tax deduction. Registered under Section 12A with FCRA approval.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-icon">
-            <i class="fas fa-chart-line"></i>
-          </div>
-          <h3>Measurable Impact</h3>
-          <p>Track your donation's impact with regular updates, success stories, and detailed reports.</p>
-        </div>
-      </div>
-    </div>
+      <div class="dn-card"><h3><i class="fas fa-shield-halved"></i> Secure &amp; transparent</h3><p>Your donations are processed through secure payment gateways. We maintain complete transparency with regular impact reports.</p></div>
+      <div class="dn-card"><h3><i class="fas fa-file-invoice"></i> Tax benefit</h3><p>All donations are eligible for 80G tax deduction. Registered under Section 12A with FCRA approval.</p></div>
+      <div class="dn-card"><h3><i class="fas fa-chart-line"></i> See the results</h3><p>Track your donation's impact with regular updates, success stories, and detailed reports.</p></div>
+    </aside>
   </div>
 </section>

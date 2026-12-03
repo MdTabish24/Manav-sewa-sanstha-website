@@ -1,113 +1,74 @@
-<section class="about-hero animate-on-scroll">
-  <div class="container">
-    <h1>Our Programs & Projects</h1>
-    <p>Comprehensive skill development programs across government schemes and CSR partnerships</p>
-  </div>
-</section>
-
-<section class="companies-section programs-page-companies" style="background: var(--sage-light);">
-  <div class="container">
-    <div class="section-header animate-on-scroll">
-      <span class="section-tag">Our Network</span>
-      <h2 class="section-title">Associated Companies & Partners</h2>
-      <p class="section-description">Trusted partnerships with leading organizations</p>
-    </div>
-
-    <div class="desktop-companies-grid desktop-only">
-      @for (image of partnerImages; track image) {
-        <div class="company-grid-item animate-scale stagger-animation">
-          <img [src]="image" alt="Partner">
-        </div>
-      }
-    </div>
-
-    <div class="mobile-companies-grid mobile-only">
-      @for (row of partnerRows; track row[0]) {
-        <div class="mobile-company-row">
-          @for (image of row; track image) {
-            <div class="mobile-company-item">
-              <img [src]="image" alt="Partner">
-            </div>
-          }
-        </div>
-      }
+<section class="pg-hero">
+  <div class="wrap">
+    <h1>What we <span>do</span></h1>
+    <p class="pg-lead">Free and low-cost skill courses run under government schemes and company CSR projects, each ending in a certificate and placement support.</p>
+    <div class="pr-jump">
+      <a href="#schemes">Schemes</a><a href="#courses">Courses</a><a href="#partners">Partners</a><a href="#approach">How we work</a>
     </div>
   </div>
 </section>
 
-<section class="about-content">
-  <div class="container">
-    <div class="section-header animate-on-scroll">
-      <span class="section-tag">Our Projects</span>
-      <h2 class="section-title">Our Projects</h2>
-    </div>
-
-    <p>Comprehensive skill development programs through government schemes and CSR partnerships:</p>
-
-    <div class="modern-programs-layout desktop-only">
-      <div class="programs-grid-layout">
-        @for (program of programs; track program.title; let i = $index) {
-          <div
-            class="program-card animate-scale stagger-animation"
-            [style.grid-column]="i === programs.length - 1 ? '1 / -1' : null"
-          >
-            <h4>{{ program.title }}</h4>
-            <p>{{ program.description }}</p>
-          </div>
+<section class="sec" id="schemes">
+  <div class="wrap">
+    <h2 class="sec-title">Schemes we run</h2>
+    <p class="sec-sub">Pick a scheme to see what it covers.</p>
+    <div class="pr-schemes">
+      <div class="pr-tabs" role="tablist">
+        @for (p of programs; track p.title; let i = $index) {
+          <button type="button" role="tab" [class.on]="selected === i" [attr.aria-selected]="selected === i" (click)="select(i)">
+            <span>{{ p.title }}</span><i class="fas fa-arrow-right"></i>
+          </button>
         }
       </div>
-    </div>
-
-    <div class="mobile-programs-layout mobile-only">
-      <div class="mobile-accordion">
-        @for (program of programs; track program.title; let i = $index) {
-          <div class="accordion-item">
-            <button type="button" class="accordion-header" (click)="toggleProgramAccordion(i)">
-              <div class="accordion-title">{{ program.title }}</div>
-              <div class="accordion-toggle">{{ openProgramIndex === i ? '-' : '+' }}</div>
-            </button>
-            <div class="accordion-content" [class.active]="openProgramIndex === i">
-              <div class="accordion-body">{{ program.description }}</div>
-            </div>
-          </div>
-        }
+      <div class="pr-panel">
+        <small>Scheme</small>
+        <h3>{{ programs[selected].title }}</h3>
+        <p>{{ programs[selected].description }}</p>
+        <a routerLink="/contact" [queryParams]="{ type: 'training-programs' }" class="btn btn-coral">Ask about this scheme</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="compact-section">
-  <div class="container">
-    <div class="section-header animate-on-scroll">
-      <span class="section-tag">Our Approach</span>
-      <h2 class="section-title">Why Partner with Manav Seva Sanstha?</h2>
-    </div>
-
-    <div class="compact-grid">
-      @for (reason of reasons; track reason.title) {
-        <div class="compact-card animate-scale stagger-animation">
-          <div class="compact-icon">
-            <i [class]="reason.icon"></i>
-          </div>
-          <h4>{{ reason.title }}</h4>
-          <p>{{ reason.description }}</p>
-        </div>
+<section class="sec" id="courses" style="padding-bottom:0">
+  <div class="wrap">
+    <h2 class="sec-title">Courses</h2>
+    <p class="sec-sub">Courses available across our schemes. Availability depends on the current batch.</p>
+    <div class="rows">
+      @for (c of courses; track c.title; let i = $index) {
+        <div class="row"><span class="n">0{{ i + 1 }}</span><h3>{{ c.title }}</h3><p>{{ c.items.join(' · ') }}</p></div>
       }
     </div>
   </div>
+  <img class="band-photo" src="h7.jpeg" alt="Learners in a computer lab" style="margin-top:56px">
 </section>
 
-<section class="donation-impact">
-  <div class="container">
-    <div class="impact-content animate-on-scroll">
-      <h2 class="impact-title">Join Our Mission</h2>
-      <p class="impact-description">
-        Partner with us to create sustainable change and empower communities across India through comprehensive skill development programs aligned with government and CSR objectives.
-      </p>
-      <div class="cta-section">
-        <h3>Start the Ripple</h3>
-        <a routerLink="/donate" class="btn-change">Support Our Programs</a>
-      </div>
+<section class="sec" id="partners">
+  <div class="wrap"><h2 class="sec-title">Who we work with</h2><p class="sec-sub" style="margin:0">Skill councils, government bodies and companies that trust our training.</p></div>
+  <div class="pr-marquee">
+    <div class="track">
+      @for (image of partnerImages; track image) {<div class="logo"><img [src]="image" alt="Partner logo"></div>}
+      @for (image of partnerImages; track image) {<div class="logo" aria-hidden="true"><img [src]="image" alt=""></div>}
     </div>
+  </div>
+</section>
+
+<section class="sec alt" id="approach">
+  <div class="wrap">
+    <h2 class="sec-title">How we work with partners</h2>
+    <p class="sec-sub">For companies funding training through CSR.</p>
+    <ol class="pr-steps">
+      @for (r of reasons; track r.title; let i = $index) {
+        <li><span>{{ i + 1 }}</span><div><h3>{{ r.title }}</h3><p>{{ r.description }}</p></div></li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Want to fund or join a programme?</h2>
+    <p>Tell us what you are looking for and our team will get back to you.</p>
+    <div class="btns"><a routerLink="/contact" [queryParams]="{ type: 'csr-partnership' }" class="btn btn-sun">CSR partnership</a><a routerLink="/donate" class="btn btn-line">Donate</a></div>
   </div>
 </section>

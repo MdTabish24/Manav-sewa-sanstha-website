@@ -1,103 +1,82 @@
-<section class="hero-carousel">
-  <div class="carousel-container">
-    <div class="carousel-track">
-      @for (slide of slides; track slide.image; let i = $index) {
-        <div class="carousel-slide" [class.active]="i === currentSlide">
-          <img [src]="slide.image" [alt]="slide.alt">
-          <div class="carousel-content">
-            <h1 class="carousel-title">{{ slide.title }}</h1>
-            <p class="carousel-subtitle">{{ slide.subtitle }}</p>
-            <a routerLink="/donate" class="carousel-btn">
-              <i class="fas fa-hands-helping"></i>
-              Donate Now
-            </a>
-          </div>
+<main class="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Skills that lead to <span>jobs.</span></h1>
+        <p>Computer, vocational and women's skill training for young people in Thane and Bhiwandi. Free and low-cost courses, a certificate, and help finding work.</p>
+        <div class="hero-btns">
+          <a routerLink="/donate" class="btn btn-dark">Donate</a>
+          <a routerLink="/programs" class="btn btn-ghost">Our work</a>
         </div>
-      }
-    </div>
-
-    <div class="carousel-indicators">
-      @for (slide of slides; track slide.image; let i = $index) {
-        <span class="indicator" [class.active]="i === currentSlide" (click)="goToSlide(i)"></span>
-      }
-    </div>
-
-    <button type="button" class="carousel-nav prev" (click)="changeSlide(-1)">
-      <i class="fas fa-chevron-left"></i>
-    </button>
-    <button type="button" class="carousel-nav next" (click)="changeSlide(1)">
-      <i class="fas fa-chevron-right"></i>
-    </button>
-  </div>
-</section>
-
-<section class="intro-section">
-  <div class="container">
-    <div class="intro-content">
-      <h2>Welcome to Manav Seva Sanstha</h2>
-      <p>Manav Seva Sanstha is an ISO 9001:2015 certified non-governmental organization dedicated to empowering underprivileged communities through skill development, education, healthcare, and women empowerment initiatives. Founded a decade ago and registered under Maharashtra Public Trust Act 1950, we are committed to creating sustainable livelihoods and fostering inclusive growth across India.</p>
-      <p>As a pan-India training partner with NSDC (National Skill Development Corporation) and Skill India ministry, we have transformed over 15,000 lives through vocational training and provided 3,000+ job placements in various sectors.</p>
-    </div>
-  </div>
-</section>
-
-<section class="impact-stats">
-  <div class="container">
-    <div class="stats-header">
-      <h2>Over <span class="highlight-red">15,000</span> lives</h2>
-      <p>transformed through our skill development programs</p>
-    </div>
-
-    <div class="stats-grid desktop-only">
-      @for (stat of impactStats; track stat.label) {
-        <div class="stat-card" style="background: linear-gradient(135deg, #d49f63 0%, #ffc38a 100%);">
-          <div class="stat-icon">
-            <i [class]="stat.icon"></i>
-          </div>
-          <h3>{{ stat.value }}</h3>
-          <p>{{ stat.description }}</p>
-        </div>
-      }
-    </div>
-
-    <div class="stats-mobile-accordion mobile-only">
-      @for (stat of impactStats; track stat.label; let i = $index) {
-        <div class="stats-accordion-item" style="background: linear-gradient(135deg, #d49f63 0%, #ffc38a 100%);">
-          <button type="button" class="stats-accordion-header" (click)="toggleStatsAccordion(i)">
-            <div class="stats-accordion-icon"><i [class]="stat.icon"></i></div>
-            <div class="stats-accordion-title">
-              <div class="stats-accordion-number">{{ stat.value }}</div>
-              <div class="stats-accordion-label">{{ stat.label }}</div>
-            </div>
-            <div class="stats-accordion-toggle">{{ openStatIndex === i ? '-' : '+' }}</div>
-          </button>
-          <div class="stats-accordion-content" [class.active]="openStatIndex === i">
-            <div class="stats-accordion-body">{{ stat.description }}</div>
-          </div>
-        </div>
-      }
-    </div>
-
-    <div class="stats-footer">
-      <p class="time-period">*Statistics from last decade of operations</p>
-      <div class="children-images">
-        <img src="h1.jpeg" alt="Skill training participants">
+      </div>
+      <div class="hero-photo">
+        <img src="h3.jpeg" alt="Students holding their course certificates at a Manav Seva Sanstha centre">
+        <div class="sticker"><b>15,000+</b><span>people<br>trained</span></div>
+        <div class="tape"></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="donation-impact">
-  <div class="container">
-    <div class="impact-content">
-      <h2 class="impact-title">Your support has<br><span class="highlight">transformed lives.</span></h2>
-      <p class="impact-description">
-        Through the generous support of our donors, Manav Seva Sanstha has been implementing skill development programs to empower underprivileged communities across India. We are working relentlessly to provide sustainable livelihoods through vocational training, women empowerment, and entrepreneurship development. Every contribution makes a difference in someone's journey to self-reliance.
-      </p>
-      <div class="cta-section">
-        <h3>BE THE CHANGE</h3>
-        <a routerLink="/donate" class="btn-change">Donate Now</a>
+  <section class="numbers">
+    <div class="wrap numbers-row">
+      <div><b data-target="15000" data-suffix="+">15,000+</b><span>people trained</span></div>
+      <div><b data-target="3000" data-suffix="+">3,000+</b><span>job placements supported</span></div>
+      <div><b data-target="10" data-suffix="+">10+</b><span>years of work, since 2014</span></div>
+      <div><b>ISO</b><span>9001:2015 certified</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>What we do</h2>
+        <a routerLink="/programs" class="more">All programmes →</a>
+      </div>
+      <div class="mosaic">
+        <a routerLink="/programs" class="tile t1"><img src="h11.jpeg" alt="Students in a computer training lab"><span><b>Computer &amp; IT courses</b>Hands-on training from basics to job-ready skills</span></a>
+        <a routerLink="/programs" class="tile t2"><img src="h5.jpeg" alt="Women taking part in a skills programme"><span><b>Women's empowerment</b></span></a>
+        <a routerLink="/programs" class="tile t3"><img src="h7.jpeg" alt="Learners at computers during vocational training"><span><b>Vocational training</b></span></a>
+        <a routerLink="/programs" class="tile t4"><img src="h1.jpeg" alt="Children studying together"><span><b>Education support</b>Keeping children and families connected to learning</span></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="story">
+    <div class="story-img"><div class="arch"><img src="h4.jpeg" alt="Certificate distribution at a Manav Seva Sanstha training centre"></div></div>
+    <div class="story-copy">
+      <h2>A certificate is only useful if it leads to work.</h2>
+      <p>Many young people in our area finish school but never get the chance to learn a skill employers want. Fees, distance, or simply not knowing where to start can stop them.</p>
+      <p>We bring training close to home, keep it practical, and stay with students until they have a certificate in hand and somewhere to use it.</p>
+      <a routerLink="/about" class="btn btn-coral">Read our story</a>
+    </div>
+  </section>
+
+  <section class="block voices">
+    <div class="wrap">
+      <div class="block-head"><h2>In their own words</h2><a routerLink="/impact" class="more">More stories →</a></div>
+      <div class="video-row">
+        <figure><video controls preload="metadata" playsinline src="ziya.mp4#t=1"></video><figcaption>Ziya</figcaption></figure>
+        <figure><video controls preload="metadata" playsinline src="gulnaaz.mp4#t=1"></video><figcaption>Gulnaaz</figcaption></figure>
+        <figure><video controls preload="metadata" playsinline src="amrita.mp4#t=1"></video><figcaption>Amrita</figcaption></figure>
+        <figure><video controls preload="metadata" playsinline src="kajalmishra_testimonial.mp4#t=1"></video><figcaption>Kajal Mishra</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="wrap">
+      <h2>Our partners &amp; affiliations</h2>
+      <div class="partner-row">
+        @for (img of partners; track img) { <img [src]="img" alt="Partner logo"> }
+      </div>
+    </div>
+  </section>
+
+  <section class="help">
+    <div class="wrap help-grid">
+      <div><h3>Donate</h3><p>Your gift pays for courses, materials and certificates. 80G tax benefit available.</p><a routerLink="/donate" class="more">Donate now →</a></div>
+      <div><h3>Partner as a company</h3><p>Fund a batch or a centre through your CSR budget. We share reports and numbers.</p><a routerLink="/contact" [queryParams]="{ type: 'csr-partnership' }" class="more">CSR partnership →</a></div>
+      <div><h3>Join a course</h3><p>Want to learn, or know someone who does? Talk to us about the next batch.</p><a routerLink="/contact" class="more">Get in touch →</a></div>
+    </div>
+  </section>
+</main>

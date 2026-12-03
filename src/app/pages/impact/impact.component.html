@@ -1,123 +1,43 @@
-<section class="about-hero animate-on-scroll">
-  <div class="container">
-    <h1>Our Impact</h1>
-    <p>Transforming lives through skill development and empowering communities across India since 2014</p>
+<section class="pg-hero">
+  <div class="wrap">
+    <h1>What changed, <span>in numbers and in people</span></h1>
+    <p class="pg-lead">Since 2014 we have trained thousands of people in Thane, Bhiwandi and beyond. These are the numbers, and four of the people behind them.</p>
   </div>
 </section>
 
-<section class="clean-impact" style="background: var(--sage-light); padding: 3rem 0;">
-  <div class="container">
-    <div class="impact-header animate-on-scroll">
-      <h2>Our <span style="color: var(--sage-primary);">Impact Numbers</span></h2>
-      <p>Measurable change in communities across India</p>
-    </div>
-
-    <div class="clean-stats-grid desktop-only">
-      @for (card of impactCards; track card.title) {
-        <div class="clean-stat-card animate-scale stagger-animation">
-          <div class="stat-icon-circle">
-            <i [class]="card.icon"></i>
-          </div>
-          <div class="stat-number" [attr.data-target]="card.target" [attr.data-suffix]="card.suffix">0</div>
-          <div class="stat-title">{{ card.title }}</div>
-          <div class="stat-tags">
-            @for (tag of card.tags; track tag) {
-              <span>{{ tag }}</span>
-            }
-          </div>
-        </div>
-      }
-    </div>
-
-    <div class="mobile-impact-grid mobile-only">
-      <div class="mobile-impact-card">
-        <div class="mobile-stat-icon"><i class="fas fa-users"></i></div>
-        <div class="mobile-stat-content">
-          <h3>12K+</h3>
-          <p>Students Trained</p>
-          <span>85% Job Ready</span>
-        </div>
-      </div>
-      <div class="mobile-impact-card">
-        <div class="mobile-stat-icon"><i class="fas fa-briefcase"></i></div>
-        <div class="mobile-stat-content">
-          <h3>3K+</h3>
-          <p>Job Placements</p>
-          <span>75% Success Rate</span>
-        </div>
-      </div>
-      <div class="mobile-impact-card">
-        <div class="mobile-stat-icon"><i class="fas fa-award"></i></div>
-        <div class="mobile-stat-content">
-          <h3>10+</h3>
-          <p>Years Experience</p>
-          <span>ISO Certified</span>
-        </div>
-      </div>
-      <div class="mobile-impact-card">
-        <div class="mobile-stat-icon"><i class="fas fa-leaf"></i></div>
-        <div class="mobile-stat-content">
-          <h3>500+</h3>
-          <p>Trees Planted</p>
-          <span>Green Initiative</span>
-        </div>
-      </div>
-    </div>
+<section class="im-big">
+  <div class="wrap im-big-grid">
+    <div class="im-main"><b>15,000+</b><span>lives changed through skill training</span></div>
+    <div class="im-main"><b>3,000+</b><span>people helped into jobs</span></div>
+    @for (card of impactCards; track card.title) {
+      <div class="im-small"><b>{{ card.target }}{{ card.suffix }}</b><span>{{ card.title }}</span></div>
+    }
   </div>
 </section>
 
-<section class="simple-stories" style="padding: 2rem 0; background: white;">
-  <div class="container">
-    <div class="stories-header animate-on-scroll">
-      <h2>Success <span style="color: var(--sage-primary);">Stories</span></h2>
-    </div>
-
-    <div class="simple-stories-grid desktop-only">
-      @for (story of storyCards; track story.name) {
-        <div class="story-container animate-scale stagger-animation">
-          <div class="story-video">
-            <video controls>
-              <source [src]="story.video" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
-          </div>
-          <div class="story-card-simple" style="background: #d49f63;">
-            <div class="story-avatar">
-              <i [class]="story.icon"></i>
-            </div>
-            <h4>{{ story.name }}</h4>
-            <p class="story-role">{{ story.role }}</p>
-            <p class="story-brief">{{ story.brief }}</p>
-          </div>
-        </div>
-      }
-    </div>
-
-    <div class="mobile-areas-grid mobile-only">
-      @for (story of mobileStories; track story.title) {
-        <div class="mobile-area-item">
-          <i [class]="story.icon"></i>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">Stories from our students</h2>
+    <p class="sec-sub">Press play to hear them tell it themselves.</p>
+    <div class="im-stories">
+      @for (story of storyCards; track story.name; let i = $index) {
+        <article class="im-story" [class.flip]="i % 2 === 1">
+          <video controls preload="metadata" playsinline [src]="story.video + '#t=1'"></video>
           <div>
-            <h5>{{ story.title }}</h5>
-            <p>{{ story.description }}</p>
+            <small>{{ story.role }}</small>
+            <h3>{{ story.name }}</h3>
+            <p>{{ story.brief }}</p>
           </div>
-        </div>
+        </article>
       }
     </div>
   </div>
 </section>
 
-<section class="donation-impact">
-  <div class="container">
-    <div class="impact-content animate-on-scroll">
-      <h2 class="impact-title">Transform Lives</h2>
-      <p class="impact-description">
-        Partner with us to create sustainable change and empower communities across India. Together, we can bridge the skill gap and build thriving, resilient communities.
-      </p>
-      <div class="cta-section">
-        <h3>Ignite the Change</h3>
-        <a routerLink="/donate" class="btn-change">Support Our Mission</a>
-      </div>
-    </div>
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Be part of the next story</h2>
+    <p>Every batch we run needs support. A donation or a CSR partnership puts another person through training.</p>
+    <div class="btns"><a routerLink="/donate" class="btn btn-sun">Donate</a><a routerLink="/contact" [queryParams]="{ type: 'csr-partnership' }" class="btn btn-line">Partner with us</a></div>
   </div>
 </section>

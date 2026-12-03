@@ -87,6 +87,7 @@ export class AppComponent implements OnInit {
     const scrollTop = window.scrollY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
+    this.updateParallax();
     this.isNavbarScrolled = scrollTop > 50;
     this.showBackToTop = scrollTop > 500;
     this.scrollProgress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
@@ -98,14 +99,16 @@ export class AppComponent implements OnInit {
     }
 
     this.observer?.disconnect();
+    this.prepareReveal();
 
     const selector = [
+      '.rv',
       '.animate-on-scroll',
       '.animate-slide-left',
       '.animate-slide-right',
       '.animate-scale',
       '.stagger-animation',
-      '.stat-number[data-target]'
+      '[data-target]'
     ].join(', ');
 
     const elements = document.querySelectorAll<HTMLElement>(selector);
@@ -138,6 +141,52 @@ export class AppComponent implements OnInit {
     );
 
     elements.forEach((element) => this.observer?.observe(element));
+  }
+
+  private readonly revealMap: Array<[string, string]> = [
+    ['.story-img', 'rv-left'], ['.story-copy', 'rv-right'], ['.ab-story-text', 'rv-left'], ['.ab-timeline li', 'rv-right'],
+    ['.pr-panel', 'rv-right'], ['.pr-tabs', 'rv-left'],
+    ['.block-head', 'rv'], ['.sec-title', 'rv'], ['.sec-sub', 'rv'], ['.tile', 'rv-zoom'], ['.numbers-row > div', 'rv'],
+    ['.video-row figure', 'rv'], ['.partner-row img', 'rv'], ['.help-grid > div', 'rv'], ['.row', 'rv'], ['.pillar', 'rv'],
+    ['.im-story', 'rv'], ['.loc', 'rv'], ['.ct-card', 'rv'], ['.dn-card', 'rv'], ['.ab-facts-row > div', 'rv'],
+    ['.ab-trust > *', 'rv'], ['.pr-steps li', 'rv'], ['.cta-band .wrap > *', 'rv'], ['.dn-form', 'rv'], ['.ct-form', 'rv']
+  ];
+
+  private prepareReveal(): void {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    for (const [selector, cls] of this.revealMap) {
+      document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+        if (el.classList.contains('rv')) {
+          return;
+        }
+        el.classList.add('rv', cls);
+        el.style.transitionDelay = `${(i % 4) * 90}ms`;
+      });
+    }
+
+    document.querySelectorAll<HTMLElement>('.story-img img, .band-photo, .tile img').forEach((el) => {
+      el.dataset['parallax'] = '1';
+    });
+    this.updateParallax();
+  }
+
+  private updateParallax(): void {
+    if (!this.isBrowser || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const vh = window.innerHeight;
+    document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+      const box = (el.parentElement ?? el).getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) {
+        return;
+      }
+      const offset = (box.top + box.height / 2 - vh / 2) * -0.07;
+      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.14)`;
+    });
   }
 
   private animateCounter(element: HTMLElement): void {
