@@ -80,8 +80,8 @@ export class ImpactComponent {
     {
       video: 'kajalmishra_testimonial.mp4',
       icon: 'fas fa-cut',
-      name: 'Kajal Mishra',
-      role: 'Beauty Entrepreneur',
+      name: 'Tasneem Momin',
+      role: 'Hair Dresser & Beautician',
       brief: '"Beautician & mehndi training - now runs successful beauty parlor in community"'
     }
   ];
@@ -99,7 +99,7 @@ export class ImpactComponent {
     },
     {
       icon: 'fas fa-cut',
-      title: 'Kajal Mishra - Beauty Entrepreneur',
+      title: 'Tasneem Momin - Hair Dresser & Beautician',
       description: 'Beautician & mehndi training - now runs successful beauty parlor in community'
     }
   ];

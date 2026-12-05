@@ -89,7 +89,7 @@ export class AboutComponent {
     {
       icon: 'fas fa-female',
       title: 'Women & youth Empowerment',
-      description: 'Beauty & Wellness, Fashion Design, Sewing Machine Operation, Traditional Hand Embroidery'
+      description: 'Beauty & Wellness, Beautician, Hair Dresser, Fashion Design, Sewing Machine Operator, Traditional Hand Embroidery, Pickle & Papad Making, Special Courses for Widows & Divorced Women'
     },
     {
       icon: 'fas fa-briefcase',
@@ -99,7 +99,7 @@ export class AboutComponent {
     {
       icon: 'fas fa-heart',
       title: 'Healthcare Support',
-      description: 'General Duty Assistant, Healthcare Worker roles, Fitness Training'
+      description: 'General Duty Assistant, GDA Nursing, DMLT, Healthcare Worker roles, Fitness Training, Hotel Management'
     },
     {
       icon: 'fas fa-graduation-cap',

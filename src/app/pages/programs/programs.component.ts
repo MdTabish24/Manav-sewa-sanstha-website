@@ -25,9 +25,10 @@ export class ProgramsComponent {
   readonly courses = [
     { icon: 'fas fa-laptop-code', title: 'IT & Digital Skills', items: ['Web Development', 'Digital Marketing', 'Mobile App Development', 'Social Media Marketing', 'Graphic Design'] },
     { icon: 'fas fa-tools', title: 'Technical Trades', items: ['Electrician', 'Fitter', 'Fabricator', 'Plumbing', 'Automobile & EV Mechanics', 'Field Technician'] },
-    { icon: 'fas fa-spa', title: 'Beauty, Fashion & Craft', items: ['Beauty & Wellness', 'Fashion Design', 'Sewing Machine Operation', 'Hand Embroidery'] },
+    { icon: 'fas fa-spa', title: 'Beauty, Fashion & Craft', items: ['Beauty & Wellness', 'Beautician', 'Hair Dresser', 'Fashion Design', 'Sewing Machine Operator', 'Traditional Hand Embroidery', 'Pickle & Papad Making', 'Special Courses for Widows & Divorced Women'] },
     { icon: 'fas fa-briefcase', title: 'Business Skills', items: ['Documentation Assistant', 'Account Executive', 'Business Correspondence', 'Business Facilitator'] },
-    { icon: 'fas fa-heart-pulse', title: 'Healthcare Support', items: ['General Duty Assistant', 'Healthcare Worker roles', 'Fitness Training'] }
+    { icon: 'fas fa-heart-pulse', title: 'Healthcare Support', items: ['General Duty Assistant', 'GDA Nursing', 'DMLT', 'Healthcare Worker roles', 'Fitness Training'] },
+    { icon: 'fas fa-hotel', title: 'Hospitality', items: ['Hotel Management'] }
   ];
 
   select(i: number): void { this.selected = i; }
